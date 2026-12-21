@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Post Office of Us ✉</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--paper:#f6f0df;--paper2:#fffaf0;--ink:#253c50;--blue:#345c75;--red:#d65b48;--yellow:#efc96e;--green:#718879;--muted:#8a877d;--line:#ded4bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");z-index:5}
+button{font:inherit;cursor:pointer}a{color:inherit}.topline{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);font:11px 'DM Mono';letter-spacing:1.5px;text-transform:uppercase}.topline span:last-child{color:var(--red)}
+.hero{min-height:670px;padding:65px 6vw 80px;display:grid;grid-template-columns:1fr .9fr;gap:5vw;align-items:center;max-width:1400px;margin:auto;position:relative}
+.eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--red);text-transform:uppercase}.hero h1{font:clamp(56px,8vw,112px)/.98 'Playfair Display',serif;font-weight:500;letter-spacing:-4px;margin:22px 0}.hero h1 em{color:var(--red);font-weight:500}.hero p{font-size:16px;line-height:1.8;color:#64717a;max-width:470px}.cta{border:0;background:var(--blue);color:white;padding:15px 23px;border-radius:2px;margin-top:18px;box-shadow:5px 5px 0 var(--yellow);transition:.2s}.cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--yellow)}
+.postbox{max-width:460px;margin:auto;position:relative;transform:rotate(2deg);filter:drop-shadow(18px 22px 16px #3e4b4b25);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(-1deg)}}
+.boxface{background:#c77b5c;padding:28px;border:9px solid #b66c50;position:relative;aspect-ratio:1.1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.boxface:before,.boxface:after{content:"";position:absolute;background:#e6b37d;opacity:.55}.boxface:before{height:100%;width:35px;left:45%}.boxface:after{width:100%;height:30px;top:45%}
+.boxlabel{z-index:1;background:var(--paper2);padding:22px 30px;text-align:center;transform:rotate(-4deg);border:1px solid #bcae91;box-shadow:2px 3px 0 #7b5545}.boxlabel b{font:25px 'Playfair Display';display:block}.boxlabel small{font:10px 'DM Mono';letter-spacing:2px;color:var(--red)}
+.postmark{position:absolute;right:18px;top:18px;border:2px solid #f3d9b9;border-radius:50%;width:78px;height:78px;color:#f8e7cd;display:grid;place-items:center;text-align:center;font:10px 'DM Mono';transform:rotate(12deg);z-index:2}
+.stamp{position:absolute;left:22px;bottom:20px;width:62px;height:75px;background:#f2dfb9;border:2px dashed #bd7658;z-index:2;display:grid;place-items:center;font-size:28px;transform:rotate(-8deg)}
+.tiny-note{position:absolute;font:italic 16px 'Playfair Display';color:var(--red);right:3%;bottom:7%;transform:rotate(-9deg)}
+.section{padding:85px 6vw;max-width:1300px;margin:auto}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:35px}.section h2{font:clamp(34px,5vw,58px)/1.05 'Playfair Display';font-weight:500;margin:10px 0}.section-head p{color:var(--muted);max-width:330px;line-height:1.6;font-size:14px}
+.counter{background:var(--blue);color:#fff;padding:60px 6vw;text-align:center}.counter h2{font:clamp(35px,6vw,68px) 'Playfair Display';font-weight:500;margin:0}.counter p{color:#d9e0df;font:11px 'DM Mono';letter-spacing:2px;text-transform:uppercase}.counter-grid{display:flex;justify-content:center;gap:clamp(18px,5vw,65px);margin-top:35px}.count b{display:block;font:clamp(30px,5vw,54px) 'Playfair Display';color:var(--yellow)}.count span{font:10px 'DM Mono';letter-spacing:1.5px;color:#d4dedc}
+.station-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.station{background:var(--paper2);border:1px solid var(--line);padding:27px;min-height:245px;position:relative;transition:.25s;cursor:pointer}.station:hover{transform:translateY(-7px);box-shadow:8px 10px 0 #d9cbb2}.station .num{font:10px 'DM Mono';color:var(--red);letter-spacing:1px}.station .emoji{font-size:37px;margin:24px 0 12px}.station h3{font:25px 'Playfair Display';font-weight:500;margin:0 0 8px}.station p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}.station .open{position:absolute;right:22px;bottom:20px;color:var(--red);font:11px 'DM Mono'}
+.paper-panel{background:var(--paper2);border:1px solid var(--line);padding:clamp(24px,5vw,55px);max-width:850px;margin:auto;position:relative;box-shadow:10px 12px 0 #e6dcc8}.paper-panel:before{content:"";position:absolute;left:25px;top:0;bottom:0;border-left:1px solid #e8b9a7}.letter-content{padding-left:25px}.letter-content h3{font:clamp(29px,4vw,43px) 'Playfair Display';font-weight:500;margin:8px 0 25px}.letter-content p{font:17px/2 'Playfair Display';color:#59646b;white-space:pre-wrap}.letter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;padding-left:25px}.softbtn{border:1px solid var(--blue);color:var(--blue);background:transparent;padding:11px 16px}.softbtn:hover{background:var(--blue);color:white}.inputarea{width:100%;min-height:200px;background:#fffdf7;border:1px solid var(--line);padding:15px;font:16px/1.8 'Playfair Display';color:var(--ink);resize:vertical}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gift{border:0;background:transparent;text-align:center;color:var(--ink);padding:15px}.gift .parcel{height:165px;max-width:190px;margin:auto;background:var(--red);position:relative;display:grid;place-items:center;box-shadow:7px 8px 0 #d8c9af;transition:.3s}.gift:nth-child(2) .parcel{background:var(--blue)}.gift:nth-child(3) .parcel{background:var(--green)}.parcel:before{content:"";position:absolute;width:28px;height:100%;background:#f1d38b;left:calc(50% - 14px)}.parcel:after{content:"";position:absolute;height:24px;width:100%;background:#f1d38b;top:calc(50% - 12px)}.parcel span{position:relative;z-index:1;font-size:38px}.gift:hover .parcel{transform:rotate(-4deg) translateY(-8px)}.gift h3{font:24px 'Playfair Display';font-weight:500;margin:25px 0 5px}.gift small{font:10px 'DM Mono';letter-spacing:1px;color:var(--red)}
+#reveal{margin:30px auto 0;max-width:580px;min-height:85px;text-align:center;font:italic 24px/1.5 'Playfair Display';color:var(--blue)}
+.coupon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.coupon{background:#fffaf0;border:1px dashed #c5a98a;padding:20px 12px;text-align:center;position:relative;min-height:135px}.coupon:before,.coupon:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--paper);top:calc(50% - 7px)}.coupon:before{left:-8px}.coupon:after{right:-8px}.coupon b{font:19px 'Playfair Display';font-weight:500;display:block;margin:10px 0}.coupon small{font:9px 'DM Mono';color:var(--red);letter-spacing:1px}.coupon button{border:0;background:none;color:var(--blue);text-decoration:underline;font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pc{background:var(--paper2);border:1px solid var(--line);padding:14px 14px 18px;box-shadow:6px 8px 0 #e0d4bc;position:relative;transition:.25s}.pc:nth-child(odd){transform:rotate(-1deg)}.pc:nth-child(even){transform:rotate(1deg)}.pc:hover{transform:rotate(0) translateY(-5px)}.pc .photo{aspect-ratio:4/5;background:#e8dfcd;border:1px solid #d3c6ae;display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer}.pc .photo img{width:100%;height:100%;object-fit:cover;display:none}.pc.has .photo img{display:block}.pc.has .ph{display:none}.ph{text-align:center;font:italic 16px 'Playfair Display';color:#8e887a;padding:10px}.ph small{display:block;font:10px 'DM Mono';letter-spacing:1.5px;color:var(--red);margin-top:8px;font-style:normal}.pc .yr{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.pc .yr b{font:30px 'Playfair Display';font-weight:500}.pc .yr small{font:10px 'DM Mono';letter-spacing:1.5px;color:var(--red)}.pc input{display:none}.pc .stampmini{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:40px;background:#f2dfb9;border:2px dashed #bd7658;display:grid;place-items:center;font-size:15px;transform:rotate(6deg)}
+.footer{background:#e9dfcb;padding:55px 6vw;text-align:center}.footer h2{font:clamp(32px,5vw,55px) 'Playfair Display';font-weight:500;margin:0}.footer p{font:11px 'DM Mono';letter-spacing:1px;color:#817b70;margin-top:20px}
+.modal{position:fixed;inset:0;background:#1f2d35a8;display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.modal-card{background:var(--paper2);max-width:550px;width:100%;padding:35px;position:relative;box-shadow:12px 14px 0 #d2b88d}.modal-card h3{font:36px 'Playfair Display';font-weight:500;margin:5px 0 15px}.modal-card p{font:17px/1.8 'Playfair Display';white-space:pre-wrap;color:#59646b}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:25px;color:var(--red)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--blue);color:white;padding:12px 18px;font:12px 'DM Mono';opacity:0;transition:.3s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.hero p{margin:auto}.postbox{max-width:340px}.station-grid,.gift-grid{grid-template-columns:1fr}.station{min-height:190px}.coupon-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.counter-grid{gap:20px}.topline{font-size:9px}}
+</style></head>
+<body>
+<div class="topline"><span>Special delivery · Est. four years ago</span><span>Private post · No. 221222</span></div>
+<header class="hero">
+ <div><div class="eyebrow">A little place made only for us</div><h1>The Post<br>Office <em>of Us.</em></h1><p>Some things are too lovely to fit inside a message. So I made a tiny post office — with memories, little gifts, silly promises and a letter that has been waiting just for you.</p><button class="cta" onclick="document.querySelector('#stations').scrollIntoView({behavior:'smooth'})">Come collect your mail&nbsp; ↗</button></div>
+ <div class="postbox"><div class="boxface"><div class="postmark">SPECIAL<br>DELIVERY<br>♥ 221229 ♥</div><div class="stamp">✉</div><div class="boxlabel"><small>TO MY FAVOURITE PERSON - Andhhuhhh!</small><b>Open when<br>you have a moment.</b><small>FROM: Your Kunjaahh, ALWAYS</small></div></div><div class="tiny-note">handle with a happy heart.</div></div>
+</header>
+<section class="counter"><p>Our little timeline</p><h2>Four years of being a team.</h2><div class="counter-grid"><div class="count"><b>04</b><span>YEARS</span></div><div class="count"><b>∞</b><span>MEMORIES</span></div><div class="count"><b>01</b><span>FAVOURITE HUMAN</span></div></div></section>
+<section class="section" id="stations"><div class="section-head"><div><div class="eyebrow">Choose your delivery</div><h2>Today's little parcels</h2></div><p>Every counter has something different. Tap a station and see what has been sent your way.</p></div>
+ <div class="station-grid">
+  <article class="station" onclick="openModal('letter')"><span class="num">COUNTER 01 / THE LETTER DESK</span><div class="emoji">💌</div><h3>One letter, properly.</h3><p>A note that deserves more than a quick text. Open it, read it, keep it.</p><span class="open">OPEN →</span></article>
+  <article class="station" onclick="document.querySelector('#gifts').scrollIntoView({behavior:'smooth'})"><span class="num">COUNTER 02 / GIFT WRAPPING</span><div class="emoji">🎁</div><h3>Three tiny surprises.</h3><p>Compliments, flowers and a promise — wrapped up and waiting.</p><span class="open">UNWRAP →</span></article>
+  <article class="station" onclick="document.querySelector('#coupons').scrollIntoView({behavior:'smooth'})"><span class="num">COUNTER 03 / THE COUPON WINDOW</span><div class="emoji">🎟️</div><h3>Little things to redeem.</h3><p>Pick a ticket for a date, a treat, or a day that is all about you.</p><span class="open">PICK A TICKET →</span></article>
+  <article class="station" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})"><span class="num">COUNTER 04 / PHOTO ARCHIVE</span><div class="emoji">📮</div><h3>Postcards from us.</h3><p>Add your favourite photos and turn this corner into a memory wall.</p><span class="open">VIEW →</span></article>
+  <article class="station" onclick="sendRandom()"><span class="num">COUNTER 05 / LOST & FOUND</span><div class="emoji">🧡</div><h3>A note for a random day.</h3><p>Pick a little note from the mailbag. It might be exactly what you need.</p><span class="open">PICK ONE →</span></article>
+  <article class="station" onclick="openModal('future')"><span class="num">COUNTER 06 / FUTURE MAIL</span><div class="emoji">🗓️</div><h3>For the next chapter.</h3><p>A small promise to keep making new stories, one ordinary day at a time.</p><span class="open">READ →</span></article>
+ </div>
+</section>
+<section class="section" id="letter"><div class="section-head"><div><div class="eyebrow">Air mail · handwritten with love</div><h2>A letter from me to you.</h2></div><p>You can replace this sample with your own Malayalam letter. Make it sound exactly like you.</p></div>
+ <div class="paper-panel"><div class="letter-content"><div class="eyebrow">PRIVATE CORRESPONDENCE / 221229</div><h3>Dear Kallaa..,</h3><p id="letterText">നമ്മൾ ഇത്രയും നാൾ ഒന്നിച്ച് ഉണ്ടാകുമെന്ന് ഞാൻ ഒരിക്കലും വിചാരിച്ചിരുന്നില്ല. എത്ര പെട്ടെന്നാണല്ലേ സമയം പോകുന്നത്? ആ നാല് വർഷങ്ങൾ ഇന്നലെ കഴിഞ്ഞതുപോലെ "ഡുമ്മെന്ന്" പോയി അല്ലേ!
+അന്ന് ഞാൻ "ചേട്ടാ ചേട്ടാ" എന്ന് വിളിച്ച് പുറകെ നടന്നപ്പോൾ, നമ്മൾ എന്നെങ്കിലും ഇതുപോലെ ഒന്നാവുമെന്ന് ഞാൻ സ്വപ്നത്തിൽ പോലും വിചാരിച്ചിരുന്നില്ല. പക്ഷേ, ഇത് സംഭവിക്കുമെന്ന് അന്നേ ഉറപ്പുണ്ടായിരുന്നു, അല്ലേ? അതല്ലേ UHH STAYEDDD! Alledaa Kalla?
+
+ഈ നാല് വർഷത്തിനിടയിൽ ഒരുപാട് പ്രതിസന്ധികളിലൂടെയും പലതരം സാഹചര്യങ്ങളിലൂടെയും നമ്മൾ കടന്നുപോയി. ഞാൻ എത്രവട്ടം വിഷമിപ്പിച്ചിട്ടുണ്ടെന്നോ, വേദനിപ്പിച്ചിട്ടുണ്ടെന്നോ എനിക്കറിയില്ല. തിരിച്ച് എന്നെയും അങ്ങനെയൊക്കെ വേദനിപ്പിച്ചിട്ടുണ്ടെന്ന് എനിക്കറിയാം. ENNITTUM UHH STAYYEDDD!!
+
+ഓരോ ചെറിയ കാര്യങ്ങൾക്കും ഞാൻ വാശി പിടിക്കുമ്പോഴും വഴക്കുണ്ടാക്കുമ്പോഴും ആ നേരത്തെ ദേഷ്യത്തിനപ്പുറം, കുറച്ചു കഴിയുമ്പോൾ നമ്മൾ വീണ്ടും ഒന്നാകാറുണ്ട്. എന്തുതന്നെ സംഭവിച്ചാലും WE BELONGED TOGETHERRR!!
+
+പ്രത്യേകിച്ച് ഈ വർഷം നമുക്ക് ഭയങ്കര HECTIC,PROBLEMS നിറഞ്ഞതുമായിരുന്നു. പലവട്ടം എല്ലാം നിർത്തിപ്പോകണം എന്ന് വരെ ഞാൻ വിചാരിച്ചിട്ടുണ്ട്. പക്ഷേ, നമ്മുടെ ഉള്ളിലുള്ള ആ ഒരു സ്നേഹവും പരസ്പരമുള്ള ബന്ധവുമാണ് എല്ലാ പ്രതിസന്ധികളെയും മറികടന്ന് മുന്നോട്ട് പോകാൻ നമ്മളെ സഹായിച്ചത്. RYTTT??
+
+തിരിഞ്ഞുനോക്കുമ്പോൾ എനിക്ക് വിശ്വസിക്കാൻ കഴിയുന്നില്ല,UNEXPECTED-IL തുടങ്ങിയ നമ്മുടെ ഈ യാത്ര ഇന്ന് എന്റെ ജീവിതത്തിലെ ഏറ്റവും മനോഹരമായ ഭാഗമായിരിക്കുന്നു. എന്റെ എല്ലാ സന്തോഷങ്ങളിലും സങ്കടങ്ങളിലും ഒരു തണലായി കൂടെയുണ്ടായിരുന്നു എന്നതാണ് എന്റെ ഏറ്റവും വലിയ ഭാഗ്യം.
+സമയം ഇനിയും എത്ര വേഗം പോയാലും, വരും വർഷങ്ങളിലും ഇതുപോലെ കൈകോർത്തു പിടിച്ച് ഒന്നിച്ച് നടക്കാൻ എനിക്ക് ആഗ്രഹമുണ്ട്. എന്റെ ജീവിതത്തിൽ വന്നതിനും, എന്തുണ്ടായാലും വിട്ടുപോകാതെ കൂടെ നിന്നതിനും ഒരായിരം THAAANKYOOUUUUUU!!!
+Ponnahh❤️</p></div><div class="letter-actions"><button class="softbtn" onclick="editLetter()">✎ Edit my letter</button><button class="softbtn" onclick="copyLetter()">Copy letter</button></div></div>
+</section>
+<section class="section" id="gifts"><div class="section-head"><div><div class="eyebrow">Wrapped especially for you</div><h2>Open a little something.</h2></div><p>Three parcels. No occasion needed. Just because you deserve a little kindness.</p></div>
+ <div class="gift-grid">
+  <button class="gift" onclick="revealGift(0)"><div class="parcel"><span>♡</span></div><h3>Tiny appreciations</h3><small>PARCEL A · OPEN ME</small></button>
+  <button class="gift" onclick="revealGift(1)"><div class="parcel"><span>✿</span></div><h3>A bouquet that stays</h3><small>PARCEL B · OPEN ME</small></button>
+  <button class="gift" onclick="revealGift(2)"><div class="parcel"><span>✉</span></div><h3>A promise envelope</h3><small>PARCEL C · OPEN ME</small></button>
+ </div><div id="reveal">Choose a parcel to unwrap your surprise. ♡</div>
+</section>
+<section class="section" id="coupons"><div class="section-head"><div><div class="eyebrow">Redeem whenever you like</div><h2>Little love coupons.</h2></div><p>Pick one and save it for a day when you want something fun together.</p></div>
+ <div class="coupon-grid">
+  <div class="coupon"><small>VALID FOR ONE</small><b>Favourite snack date</b><button onclick="redeem('Favourite snack date')">Redeem ticket ↗</button></div>
+  <div class="coupon"><small>VALID FOR ONE</small><b>You choose the movie</b><button onclick="redeem('You choose the movie')">Redeem ticket ↗</button></div>
+  <div class="coupon"><small>VALID FOR ONE</small><b>Mini adventure day</b><button onclick="redeem('Mini adventure day')">Redeem ticket ↗</button></div>
+  <div class="coupon"><small>VALID FOR ONE</small><b>One no-rush conversation</b><button onclick="redeem('One no-rush conversation')">Redeem ticket ↗</button></div>
+ </div>
+</section>
+<section class="section" id="memories">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">The memory sorting room</div>
+      <h2>Postcards from 2022 to 2026.</h2>
+    </div>
+  </div>
+
+  <div class="gallery" id="gallery">
+
+    <div class="pc" id="pc2022">
+      <div class="stampmini">✉</div>
+      <label class="photo" for="ph2022">
+        <img id="img2022" alt="Postcard from 2022" src="2022.jpg">
+      </label>
+      <!-- <input type="file" id="ph2022" hidden> if you use the upload feature -->
+    </div>
+
+    <div class="pc" id="pc2023">
+      <div class="stampmini">✉</div>
+      <label class="photo" for="ph2023">
+        <img id="img2023" alt="Postcard from 2023" src="2023.jpg">
+      </label>
+    </div>
+
+    <div class="pc" id="pc2024">
+      <div class="stampmini">✉</div>
+      <label class="photo" for="ph2024">
+        <img id="img2024" alt="Postcard from 2024" src="2024.jpg">
+      </label>
+    </div>
+
+    <div class="pc" id="pc2025">
+      <div class="stampmini">✉</div>
+      <label class="photo" for="ph2025">
+        <img id="img2025" alt="Postcard from 2025" src="2025.jpg">
+      </label>
+    </div>
+
+    <div class="pc" id="pc2026">
+      <div class="stampmini">✉</div>
+      <label class="photo" for="ph2026">
+        <img id="img2026" alt="Postcard from 2026" src="2026.jpg">
+      </label>
+    </div>
+
+  </div><!-- /gallery -->
+</section>
+<footer class="footer"><h2>Return address: always us.</h2><p>MADE WITH CARE · KEEP THIS LITTLE POST OFFICE CLOSE TO YOUR HEART.</p><button class="softbtn" onclick="celebrate()">Send a little celebration ✦</button></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="eyebrow" id="modalTag">SPECIAL DELIVERY</div><h3 id="modalTitle"></h3><p id="modalBody"></p><button class="cta" onclick="closeModal()">Keep this note ♡</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const gifts=[
+ ["A few things I appreciate about you","I appreciate the way you make ordinary moments memorable. I appreciate your jokes, your effort, your patience, and all the little ways you show you care. Most of all, I appreciate getting to know you more with every chapter. ♡"],
+ ["A bouquet that never wilts","🌷 Tulips for fresh beginnings.\n🌼 Daisies for bright days.\n🌻 Sunflowers for all the warmth.\n💐 And one imaginary bouquet, delivered with a very real amount of love."],
+ ["A promise for the next chapter","I promise to keep making time for the little things: listening properly, celebrating your wins, cheering you on, being honest, and collecting more happy memories together."] ];
+const notes=["In case today feels ordinary: you still make my world a little brighter. ♡","Reminder from the mailroom: you are appreciated, exactly as you are.","Some of my favourite memories are the ones we didn't plan.","A tiny note to say: I am cheering for you today.","May we always find reasons to laugh, even on the most ordinary days."];
+function showToast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function openModal(which){let title='',body='',tag='SPECIAL DELIVERY';if(which==='letter'){title='Your letter is waiting.';body=document.getElementById('letterText').textContent;tag='AIR MAIL / PRIVATE';}else{title='For all the days ahead';body='More new places to discover, more food to try, more silly conversations, more photos we will look back at, and more ordinary days that quietly become our favourites. We do not need every day to be perfect. Let us keep choosing kindness, laughter and time for each other.';tag='FUTURE MAIL / DO NOT RUSH';}document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').textContent=body;document.getElementById('modalTag').textContent=tag;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function revealGift(i){document.getElementById('reveal').textContent=gifts[i][1];document.getElementById('reveal').scrollIntoView({behavior:'smooth',block:'center'});showToast('A parcel has been delivered ✉')}
+function sendRandom(){document.getElementById('reveal').textContent=notes[Math.floor(Math.random()*notes.length)];document.querySelector('#gifts').scrollIntoView({behavior:'smooth'});showToast('A note from the lost & found!')}
+function redeem(s){showToast('Ticket saved: '+s+' 🎟️');}
+function editLetter(){let old=document.getElementById('letterText').textContent;let v=prompt('Write your own Malayalam or English letter:',old);if(v!==null){document.getElementById('letterText').textContent=v;try{localStorage.setItem('postoffice-letter',v)}catch(e){}showToast('Your letter has been updated ♡')}}
+function copyLetter(){navigator.clipboard?.writeText(document.getElementById('letterText').textContent).then(()=>showToast('Letter copied!')).catch(()=>showToast('Select and copy your letter manually.'))}
+try{let saved=localStorage.getItem('postoffice-letter');if(saved)document.getElementById('letterText').textContent=saved}catch(e){}
+function setPhoto(y,e){let f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;let r=new FileReader();r.onload=()=>{let im=document.getElementById('img'+y);im.src=r.result;document.getElementById('pc'+y).classList.add('has');try{localStorage.setItem('postoffice-photo-'+y,r.result)}catch(err){}showToast(y+' postcard added ♡')};r.readAsDataURL(f)}
+[2022,2023,2024,2025,2026].forEach(y=>{try{let d=localStorage.getItem('postoffice-photo-'+y);if(d){document.getElementById('img'+y).src=d;document.getElementById('pc'+y).classList.add('has')}}catch(e){}});
+document.querySelectorAll('.pc img').forEach(img=>{const show=()=>{if(img.naturalWidth)img.closest('.pc').classList.add('has')};if(img.complete)show();else img.addEventListener('load',show)});
+function celebrate(){for(let i=0;i<28;i++){let s=document.createElement('span');s.textContent=['✉','♥','✦','✿'][i%4];s.style.cssText=`position:fixed;z-index:40;left:${Math.random()*100}vw;top:-30px;font-size:${16+Math.random()*22}px;color:${['#d65b48','#345c75','#718879'][i%3]};pointer-events:none;transition:transform 2.4s linear,opacity 2.4s`;document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translateY(${window.innerHeight+80}px) rotate(${Math.random()*400}deg)`;s.style.opacity='0'});setTimeout(()=>s.remove(),2500)}showToast('Special delivery: a little celebration! ✦')}
+</script></body></html>
